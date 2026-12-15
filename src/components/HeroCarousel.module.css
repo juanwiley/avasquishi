@@ -1,0 +1,104 @@
+/* ✅ UPDATED: src/components/HeroCarousel.module.css */
+
+.carousel {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+}
+
+.mediaContainer {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  aspect-ratio: 1600 / 700; /* banner shape on laptops/desktops: whole image, no crop */
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide a,
+.slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* frame matches the banner, so nothing is cropped on laptops */
+  display: block;
+}
+
+.arrows {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.arrows button {
+  background-color: rgba(255, 255, 255, 0.3);
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.arrowSymbol {
+  color: #ccc;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  /* phones: squarer 8:7 frame so text stays readable */
+  .mediaContainer {
+    aspect-ratio: 8 / 7;
+    max-width: 100%;
+  }
+
+  .arrowSymbol {
+    font-size: 1.25rem;
+  }
+
+  .arrows button {
+    padding: 0.4rem 0.5rem;
+  }
+}
+
+.ctaOverlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.4); /* semi-transparent black */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  text-align: center;
+}
